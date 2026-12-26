@@ -1,5 +1,11 @@
 # Realm of Torn Pages
 
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/ztianxxx/realm-of-torn-pages/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/ztianxxx/realm-of-torn-pages/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
+Entered in the [make.fun open-world game bounty](https://make.fun/bounty/best-open-world-game-20261224-0000). Run: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
+
 An open-world browser adventure inside a living ancient book. The wind has torn a poem into scattered golden characters; you are the gilt-brush spirit who must gather them, knock on the Character Gate, sail an ink-boat to the Ink Waterfall, and climb the Book Pagoda to make the poem whole again.
 
 A single self-contained `game/index.html` (inline CSS/JS, canvas 2D, no external assets, no network — fully offline). Keyboard + mouse, desktop.
