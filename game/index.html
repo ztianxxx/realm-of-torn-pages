@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>残页之境 · Realm of Torn Pages</title>
+<title>Realm of Torn Pages</title>
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#101d30;
     font-family:"Noto Serif CJK SC","Songti SC","STSong",Georgia,serif;}
@@ -15,7 +15,7 @@
 <script>
 "use strict";
 /* ============================================================
-   残页之境 · Realm of Torn Pages
+   Realm of Torn Pages
    An open-world adventure inside a living ancient book.
    Paper terrain, ink rivers, glowing lost characters,
    a gilt-brush spirit, an ink-boat and a paper crane.
@@ -90,13 +90,13 @@ const G={
   sound:true, startedAt:0, playSeconds:0, prompt:'', interact:null,
   trail:[], wake:[], bursts:[], shake:0,
 };
-const keeper={x:1420,y:1975,name:'守页人 · Keeper Wen',robe:'#7a2e2e',hat:'elder',vx:0,vy:0,wt:0,home:[1420,1975],face:-1,walk:0};
+const keeper={x:1420,y:1975,name:'Keeper Wen',robe:'#7a2e2e',hat:'elder',vx:0,vy:0,wt:0,home:[1420,1975],face:-1,walk:0};
 const npcs=[keeper];
 const npcDefs=[
-  ['阿禾 A-He',1250,2100,'#2e6f6a','bun'],['老渔翁 Fisher',2080,1920,'#31517a','straw'],
-  ['小满 Xiao-Man',1480,2180,'#b3543f','bun'],['守门人 Gate Warden',1880,1440,'#5a4a7a','cap'],
-  ['僧人 Monk Jue',3480,880,'#8a6a35','bald'],['诗人 Poet',3500,2420,'#3f6b4f','cap'],
-  ['阿纸 A-Zhi',1180,1960,'#a03d5c','bun'],['樵夫 Woodcutter',980,1050,'#6b4a2f','straw'],
+  ['A-He',1250,2100,'#2e6f6a','bun'],['Old Fisher',2080,1920,'#31517a','straw'],
+  ['Xiao-Man',1480,2180,'#b3543f','bun'],['Gate Warden',1880,1440,'#5a4a7a','cap'],
+  ['Monk Jue',3480,880,'#8a6a35','bald'],['Poet',3500,2420,'#3f6b4f','cap'],
+  ['A-Zhi',1180,1960,'#a03d5c','bun'],['Woodcutter',980,1050,'#6b4a2f','straw'],
 ];
 for(const[n,x,y,c,h]of npcDefs)npcs.push({x,y,name:n,robe:c,hat:h,vx:0,vy:0,wt:R(0,3),home:[x,y],face:1,walk:0});
 const animals=[];
@@ -298,14 +298,14 @@ const sfx={
 
 /* ---------- quests ---------- */
 const QUESTS=[
-  {title:'谒见守页人',en:'Meet Keeper Wen in the village',target:()=>[keeper.x,keeper.y]},
-  {title:'寻回散字',en:'Gather 3 lost characters',target:()=>{let best=null,bd=1e9;
+  {title:'Meet Keeper Wen',en:'Meet Keeper Wen in the village',target:()=>[keeper.x,keeper.y]},
+  {title:'Lost Characters',en:'Gather 3 lost characters',target:()=>{let best=null,bd=1e9;
      for(const c of chars)if(c.quest&&!c.got){const d=dist(G.player.x,G.player.y,c.x,c.y);
        if(d<bd){bd=d;best=c;}}return best?[best.x,best.y]:[GATE.x,GATE.y];}},
-  {title:'叩响字门',en:'Bring the characters to the Character Gate',target:()=>[GATE.x,GATE.y+70]},
-  {title:'墨瀑听泉',en:'Sail the ink-boat to the Ink Waterfall',target:()=>[FALLS.x-90,FALLS.y-190]},
-  {title:'登临书塔',en:'Climb the Book Pagoda and restore the poem',target:()=>[PAGODA.x,PAGODA.y+120]},
-  {title:'残诗已全',en:'The poem is whole again',target:()=>[PAGODA.x,PAGODA.y]},
+  {title:'The Character Gate',en:'Bring the characters to the Character Gate',target:()=>[GATE.x,GATE.y+70]},
+  {title:'The Ink Waterfall',en:'Sail the ink-boat to the Ink Waterfall',target:()=>[FALLS.x-90,FALLS.y-190]},
+  {title:'Restore the Poem',en:'Climb the Book Pagoda and restore the poem',target:()=>[PAGODA.x,PAGODA.y+120]},
+  {title:'The Poem Is Whole',en:'The poem is whole again',target:()=>[PAGODA.x,PAGODA.y]},
 ];
 function toast(msg,sec=4){G.toast=msg;G.toastT=sec;}
 function advanceQuest(msg){G.quest++;sfx.quest();toast(msg,5.5);
@@ -323,7 +323,7 @@ window.addEventListener('keydown',e=>{
   else if(k==='h'){G.mode=G.mode==='help'?'play':'help';}
   else if(k==='m'||k==='tab'){G.mode=G.mode==='map'?'play':'map';}
   else if(k==='n'){G.sound=!G.sound;if(master)master.gain.value=G.sound?0.5:0;
-    toast(G.sound?'声音开 · Sound on':'声音关 · Sound off',2);}
+    toast(G.sound?'Sound on':'Sound off',2);}
   else if(k==='e')tryInteract();
   else if(k===' '&&G.mode==='play'&&G.mount==='foot'){burst(G.player.x,G.player.y,'#e8dcc0',8);sfx.flap();}
 });
@@ -336,7 +336,7 @@ cv.addEventListener('mousedown',e=>{ensureAudio();mouse.down=true;
   if(G.mode!=='play')return;
   const mm=minimapRect();
   if(inRect(mx,my,mm)){G.waypoint=[(mx-mm.x)/mm.w*WORLD.w,(my-mm.y)/mm.h*WORLD.h];
-    toast('已设标记 · Waypoint set',2);return;}
+    toast('Waypoint set',2);return;}
   const w=screenToWorld(mx,my);G.moveTarget=w;
 });
 window.addEventListener('mouseup',()=>mouse.down=false);
@@ -347,7 +347,7 @@ function againBtn(){return{x:VW/2-130,y:VH/2+168,w:260,h:56};}
 function minimapRect(){const w=248,h=186;return{x:VW-w-22,y:VH-h-22,w,h};}
 function screenToWorld(sx,sy){return[G.cam.x+(sx-VW/2)/G.cam.zoom,G.cam.y+(sy-VH/2)/G.cam.zoom];}
 function startPlay(){G.mode='play';G.startedAt=G.t;
-  toast('主线 · 谒见守页人 — Meet Keeper Wen (follow the gold route)',5);sfx.quest();}
+  toast('Quest: Meet Keeper Wen (follow the gold route)',5);sfx.quest();}
 function resetGame(){G.quest=0;G.questChars=0;G.charsGot=0;G.playSeconds=0;
   chars.forEach(c=>c.got=false);G.mount='foot';
   Object.assign(G.player,{x:1350,y:2160,hp:5,stamina:100});
@@ -358,24 +358,24 @@ function tryInteract(){
   if(G.mount==='boat'){ // step ashore
     for(let a=0;a<6.3;a+=0.4){const x=p.x+Math.cos(a)*95,y=p.y+Math.sin(a)*95;
       if(!isWater(terrainAt(x,y))){p.x=x;p.y=y;G.mount='foot';sfx.splash();
-        toast('上岸 · Ashore',2);return;}}
-    toast('离岸太远 · Too far from shore',2);return;}
+        toast('Ashore',2);return;}}
+    toast('Too far from shore',2);return;}
   if(G.mount==='crane'){
-    if(isWater(terrainAt(p.x,p.y))){toast('水上不能降落 · Cannot land on ink water',2.5);return;}
+    if(isWater(terrainAt(p.x,p.y))){toast('Cannot land on ink water',2.5);return;}
     G.mount='foot';G.crane.x=p.x+56;G.crane.y=p.y+16;sfx.flap();
-    toast('纸鹤停歇 · The paper crane rests',2);return;}
+    toast('The paper crane rests',2);return;}
   if(dist(p.x,p.y,keeper.x,keeper.y)<95&&G.quest===0){
-    G.dialogue={who:'守页人 Keeper Wen',until:G.t+6,
-      text:'「残页之境的诗被风撕散了。寻回散落的金字，叩响字门，再乘墨舟去墨瀑、登书塔——诗成之日，世界便会醒来。」'};
-    sfx.talk();advanceQuest('新主线 · 寻回散字 Gather 3 lost characters');return;}
+    G.dialogue={who:'Keeper Wen',until:G.t+6,
+      text:'"The wind tore our poem apart. Gather the scattered golden characters, knock on the Character Gate, sail to the Ink Waterfall, and climb the Book Pagoda — when the poem is whole, the world will wake."'};
+    sfx.talk();advanceQuest('New quest: Gather 3 lost characters');return;}
   if(dist(p.x,p.y,G.crane.x,G.crane.y)<105){G.mount='crane';sfx.flap();
-    toast('乘纸鹤 · Riding the paper crane — E to land',3.5);return;}
+    toast('Riding the paper crane — E to land',3.5);return;}
   if(dist(p.x,p.y,G.boat.x,G.boat.y)<125){G.mount='boat';p.x=G.boat.x;p.y=G.boat.y;sfx.splash();
-    toast('乘墨舟 · Aboard the ink-boat — E near shore to step off',3.5);return;}
+    toast('Aboard the ink-boat — E near shore to step off',3.5);return;}
   // talk to nearest NPC
   let best=null,bd=95;for(const n of npcs){const d=dist(p.x,p.y,n.x,n.y);if(d<bd){bd=d;best=n;}}
-  if(best){const lines=['「风里有字，字里有山水。」','「字门之后，是另一页天地。」',
-    '「墨瀑的水，黑得发亮。」','「纸鹤飞得比马快，还不吃草。」','「集齐金字，诗就活了。」'];
+  if(best){const lines=['"There are characters in the wind, and mountains in the characters."','"Beyond the Character Gate lies another page of the world."',
+    '"The Ink Waterfall runs black and bright."','"A paper crane outflies a horse, and never eats hay."','"Gather every golden character, and the poem lives again."'];
     G.dialogue={who:best.name,until:G.t+4.5,text:lines[Math.floor(hash2(best.home[0],best.home[1])*lines.length)]};
     sfx.talk();}
 }
@@ -452,31 +452,31 @@ function update(dt){
     if(dist(p.x,p.y,c.x,c.y)<grabR){c.got=true;G.charsGot++;sfx.collect();
       burst(c.x,c.y-30,'#f2c14e',22);burst(c.x,c.y-30,'#fff3d0',10);
       if(c.quest&&G.quest===1){G.questChars++;
-        if(G.questChars>=3)advanceQuest('散字齐了 · 叩响字门 Bring them to the Character Gate');
-        else toast(`寻回金字「${c.ch}」 ${G.questChars}/3`,3);}
-      else toast(`寻回金字「${c.ch}」 · Characters ${G.charsGot}/${chars.length}`,3);
+        if(G.questChars>=3)advanceQuest('Characters gathered — bring them to the Character Gate');
+        else toast(`Golden character recovered ${G.questChars}/3`,3);}
+      else toast(`Golden character recovered · ${G.charsGot}/${chars.length}`,3);
     }}
   // quest arrivals
   if(G.quest===2&&dist(p.x,p.y,GATE.x,GATE.y+70)<120){
-    G.dialogue={who:'字门 Character Gate',until:G.t+5,
-      text:'三字入匾，门楣金光大盛——「山、水、月」各归其位。守门人指向南方：「乘墨舟，去墨瀑听泉。」'};
-    advanceQuest('新主线 · 墨瀑听泉 Sail to the Ink Waterfall');}
+    G.dialogue={who:'Character Gate',until:G.t+5,
+      text:'The three characters settle into the plaque in a blaze of gold. The Gate Warden points south: "Take the ink-boat to the Ink Waterfall."'};
+    advanceQuest('New quest: Sail to the Ink Waterfall');}
   if(G.quest===3&&dist(p.x,p.y,FALLS.x-90,FALLS.y-190)<210){
-    G.dialogue={who:'墨瀑 Ink Waterfall',until:G.t+5,
-      text:'墨瀑如一笔垂天，泉声里浮出新的诗行。东北的书塔之巅，还差最后一字。'};
-    advanceQuest('新主线 · 登临书塔 Climb the Book Pagoda');}
+    G.dialogue={who:'Ink Waterfall',until:G.t+5,
+      text:'The falls hang like one great brushstroke, and new verses surface in the sound of the water. One last character waits atop the Book Pagoda, to the north-east.'};
+    advanceQuest('New quest: Climb the Book Pagoda');}
   if(G.quest===4&&dist(p.x,p.y,PAGODA.x,PAGODA.y+120)<170){
     G.quest=5;G.mode='win';sfx.win();
     for(let i=0;i<5;i++)burst(p.x+R(-260,260),p.y-R(120,340),pick(['#f2c14e','#e8734a','#7fd4c1','#fff3d0']),34);}
   // context prompt
   G.prompt='';
-  if(G.mount==='boat')G.prompt='E 上岸 · Step ashore';
-  else if(G.mount==='crane')G.prompt='E 降落 · Land the crane';
-  else if(G.quest===0&&dist(p.x,p.y,keeper.x,keeper.y)<95)G.prompt='E 与守页人交谈 · Talk to Keeper Wen';
-  else if(dist(p.x,p.y,G.crane.x,G.crane.y)<105)G.prompt='E 乘纸鹤 · Ride the paper crane (fast!)';
-  else if(dist(p.x,p.y,G.boat.x,G.boat.y)<125)G.prompt='E 乘墨舟 · Board the ink-boat (fast!)';
+  if(G.mount==='boat')G.prompt='E — Step ashore';
+  else if(G.mount==='crane')G.prompt='E — Land the crane';
+  else if(G.quest===0&&dist(p.x,p.y,keeper.x,keeper.y)<95)G.prompt='E — Talk to Keeper Wen';
+  else if(dist(p.x,p.y,G.crane.x,G.crane.y)<105)G.prompt='E — Ride the paper crane (fast!)';
+  else if(dist(p.x,p.y,G.boat.x,G.boat.y)<125)G.prompt='E — Board the ink-boat (fast!)';
   else{let bd=95;for(const n of npcs)bd=Math.min(bd,dist(p.x,p.y,n.x,n.y));
-    if(bd<95)G.prompt='E 交谈 · Talk';}
+    if(bd<95)G.prompt='E — Talk';}
   // camera follows (look-ahead toward movement)
   const tx=p.x+ix*70,ty=p.y+iy*50;
   G.cam.x=lerp(G.cam.x,tx,1-Math.pow(0.0018,dt));
@@ -1227,15 +1227,15 @@ function drawMinimap(big=false){
   ctx.lineTo(0,big?5:3.5);ctx.lineTo(big?-10:-7.5,big?11:8);ctx.closePath();
   ctx.fill();ctx.stroke();ctx.restore();
   ctx.restore();
-  text('残页舆图 · Map',mm.x+12,mm.y+17,big?19:14.5,'#ffe9b0','left',true);
-  if(big)text('M / Esc 关闭 · Click minimap in game to set a waypoint',
+  text('Map of the Torn Pages',mm.x+12,mm.y+17,big?19:14.5,'#ffe9b0','left',true);
+  if(big)text('M / Esc to close · Click the minimap in game to set a waypoint',
     mm.x+mm.w/2,mm.y+mm.h-16,16,'rgba(243,233,207,0.9)','center');
 }
 function drawHUD(){
   const p=G.player;
   // health + stamina (top-left)
   panel(18,16,252,86);
-  text('笔灵 Brush Spirit',36,38,16,'#ffe9b0','left',true);
+  text('Brush Spirit',36,38,16,'#ffe9b0','left',true);
   for(let i=0;i<5;i++){const hx=48+i*30,hy=64;
     ctx.fillStyle=i<p.hp?'#e8546a':'rgba(255,255,255,0.22)';
     ctx.beginPath();ctx.moveTo(hx,hy+9);
@@ -1243,28 +1243,28 @@ function drawHUD(){
     ctx.bezierCurveTo(hx+6,hy-13,hx+13,hy-3,hx,hy+9);ctx.fill();}
   ctx.fillStyle='rgba(255,255,255,0.18)';rr(196,54,58,11,5);ctx.fill();
   ctx.fillStyle='#7fd4a8';rr(196,54,58*p.stamina/100,11,5);ctx.fill();
-  text('气',225,44,14,'#bfe8d2','center',true);
+  text('Qi',225,44,14,'#bfe8d2','center',true);
   // quest tracker
   const q=QUESTS[G.quest],[ox,oy]=q.target();
   const dM=Math.round(dist(p.x,p.y,ox,oy)/12);
   panel(18,114,330,104);
   ctx.fillStyle='#c93b2a';rr(32,128,64,24,6);ctx.fill();
-  text('主线',64,140,15,'#ffe9b0','center',true);
+  text('Quest',64,140,15,'#ffe9b0','center',true);
   text(q.title,108,140,19,'#ffe9b0','left',true);
   text(q.en,34,168,15.5,'#f3e9cf','left');
-  let prog=`◆ 目标 ${dM} 步 · ${dM} paces`;
-  if(G.quest===1)prog=`◆ 散字 ${G.questChars}/3 · 目标 ${dM} 步`;
-  if(G.quest===3)prog=`◆ 乘墨舟/纸鹤 · 目标 ${dM} 步`;
+  let prog=`◆ Objective ${dM} paces`;
+  if(G.quest===1)prog=`◆ Characters ${G.questChars}/3 · Objective ${dM} paces`;
+  if(G.quest===3)prog=`◆ Boat / crane · Objective ${dM} paces`;
   text(prog,34,194,15,'#f2c14e','left',true);
   // compass (top-centre)
   const cw=380,cx=VW/2-cw/2;panel(cx,16,cw,46,23);
   const bearing=Math.atan2(oy-p.y,ox-p.x); // 0 = east
-  const dirs=[['东 E',0],['南 S',Math.PI/2],['西 W',Math.PI],['北 N',-Math.PI/2]];
+  const dirs=[['E',0],['S',Math.PI/2],['W',Math.PI],['N',-Math.PI/2]];
   ctx.save();rr(cx+8,20,cw-16,38,19);ctx.clip();
   for(const[label,a]of dirs){let rel=a-p.angle;
     while(rel>Math.PI)rel-=2*Math.PI;while(rel<-Math.PI)rel+=2*Math.PI;
     if(Math.abs(rel)<1.25)text(label,VW/2+rel/1.25*(cw/2-34),40,16,
-      label.startsWith('北')?'#e8734a':'#f3e9cf','center',true);}
+      label==='N'?'#e8734a':'#f3e9cf','center',true);}
   let relO=bearing-p.angle;
   while(relO>Math.PI)relO-=2*Math.PI;while(relO<-Math.PI)relO+=2*Math.PI;
   const oxp=VW/2+clamp(relO,-1.2,1.2)/1.2*(cw/2-30);
@@ -1276,7 +1276,7 @@ function drawHUD(){
   // clock + characters (top-right)
   panel(VW-272,16,254,86);
   const hh=Math.floor(G.time),mm2=Math.floor((G.time-hh)*60);
-  const daypart=G.time<5?'夜 Night':G.time<8?'晨 Dawn':G.time<16.5?'昼 Day':G.time<19.5?'暮 Golden hour':'夜 Night';
+  const daypart=G.time<5?'Night':G.time<8?'Dawn':G.time<16.5?'Day':G.time<19.5?'Golden hour':'Night';
   const sunA=(G.time-6)/12*Math.PI;
   ctx.strokeStyle='rgba(242,193,78,0.6)';ctx.lineWidth=2.4;
   ctx.beginPath();ctx.arc(VW-228,66,24,Math.PI,0);ctx.stroke();
@@ -1285,13 +1285,13 @@ function drawHUD(){
   ctx.arc(VW-228-Math.cos(sunA)*24,66-Math.abs(Math.sin(sunA))*24,isDay?9:7.5,0,7);ctx.fill();
   text(`${String(hh).padStart(2,'0')}:${String(mm2).padStart(2,'0')}`,VW-192,42,23,'#ffe9b0','left',true);
   text(daypart,VW-192,68,13.5,'#f3e9cf','left');
-  text(`金字 ${G.charsGot}/${chars.length}`,VW-70,42,18,'#f2c14e','center',true);
-  text(G.mount==='boat'?'墨舟 Boat':G.mount==='crane'?'纸鹤 Crane':'步行 On foot',
-    VW-70,68,13.5,'#bfe8d2','center');
+  text(`Chars ${G.charsGot}/${chars.length}`,VW-62,42,17,'#f2c14e','center',true);
+  text(G.mount==='boat'?'Ink-Boat':G.mount==='crane'?'Paper Crane':'On foot',
+    VW-62,68,13.5,'#bfe8d2','center');
   drawMinimap(false);
   // controls hint (bottom-left)
   panel(18,VH-58,468,42,21);
-  text('WASD 移动 · Shift 疾行 · E 互动/乘骑 · M 舆图 · H 帮助 · N 声音',
+  text('WASD move · Shift sprint · E interact/ride · M map · H help · N sound',
     40,VH-36,14.5,'rgba(243,233,207,0.95)','left');
   // context prompt
   if(G.prompt&&G.mode==='play'&&!G.dialogue){
@@ -1315,8 +1315,9 @@ function drawHUD(){
 function wrapText(str,x,y,maxW,size,col,lh){
   ctx.font=`${size}px ${SERIF}`;ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';
   let line='',yy=y;
-  for(const ch of str){if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);line=ch;yy+=lh;}
-    else line+=ch;}
+  for(const word of str.split(' ')){const t=line?line+' '+word:word;
+    if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=word;yy+=lh;}
+    else line=t;}
   if(line)ctx.fillText(line,x,yy);
 }
 
@@ -1329,20 +1330,19 @@ function drawTitle(){
   grad.addColorStop(1,'rgba(14,26,40,0)');
   ctx.fillStyle=grad;ctx.fillRect(0,0,pw+95,VH);
   ctx.fillStyle='rgba(242,193,78,0.85)';ctx.fillRect(52,64,54,4);
-  text('一 本 活 过 来 的 古 书',56,96,17,'#f2c14e','left',true);
+  text('A N   A N C I E N T   B O O K ,   A L I V E',56,96,17,'#f2c14e','left',true);
   ctx.save();ctx.shadowColor='rgba(242,193,78,0.65)';ctx.shadowBlur=30;
-  text('残页之境',52,178,96,'#fdf3d8','left',true);ctx.restore();
-  text('REALM OF TORN PAGES',56,240,25,'#ffe9b0','left',true);
+  text('Realm of',52,140,62,'#fdf3d8','left',true);text('Torn Pages',52,206,62,'#fdf3d8','left',true);ctx.restore();
   // red seal
   ctx.save();ctx.translate(474,158);ctx.rotate(-0.06);
   ctx.fillStyle='rgba(176,48,36,0.95)';ctx.fillRect(-30,-30,60,60);
   text('残',0,-13,27,'#f7ead0','center',true);text('页',0,15,27,'#f7ead0','center',true);
   ctx.restore();
-  wrapText('风把一首诗撕成了散字。化身金笔之灵，踏宣纸山河，乘墨舟、御纸鹤，寻回金字——让残页重圆。',
-    56,292,pw-70,19,'#f3e9cf',30);
-  text('Gather the lost golden characters. Restore the poem.',56,382,15.5,'rgba(243,233,207,0.85)','left');
+  wrapText('The wind tore a poem into scattered characters. Sail the ink-boat, ride the paper crane, and gather the golden characters to make the pages whole.',
+    56,288,pw-80,18,'#f3e9cf',27);
+  text('Gather the lost golden characters. Restore the poem.',56,398,15.5,'rgba(243,233,207,0.85)','left');
   // feature pills
-  const pills=['开放世界 Open World','墨舟 Ink-Boat','纸鹤 Paper Crane','主线任务 Quest'];
+  const pills=['Open World','Ink-Boat','Paper Crane','Main Quest'];
   let px=56,py=420;
   ctx.font=`bold 14.5px ${SERIF}`;
   for(const pill of pills){const w=ctx.measureText(pill).width+30;
@@ -1356,9 +1356,9 @@ function drawTitle(){
   bg.addColorStop(0,hover?'#ffd97a':'#f2c14e');bg.addColorStop(1,hover?'#e8a83b':'#c9862b');
   ctx.fillStyle=bg;rr(b.x,b.y,b.w,b.h,30);ctx.fill();
   ctx.strokeStyle='rgba(255,243,208,0.9)';ctx.lineWidth=2;ctx.stroke();
-  text('入 境 · Enter the Realm',b.x+b.w/2,b.y+b.h/2+1,20,'#3a2a12','center',true);
-  text('WASD 移动 · E 乘墨舟/纸鹤 · M 舆图 · 鼠标点击寻路',56,VH-96,14.5,'rgba(243,233,207,0.88)','left');
-  text('Enter 开始 · Sound: N',56,VH-68,14.5,'rgba(243,233,207,0.7)','left');
+  text('Enter the Realm',b.x+b.w/2,b.y+b.h/2+1,20,'#3a2a12','center',true);
+  text('WASD move · E boat/crane · M map · Click to walk',56,VH-96,14.5,'rgba(243,233,207,0.88)','left');
+  text('Enter to start · Sound: N',56,VH-68,14.5,'rgba(243,233,207,0.7)','left');
   drawMinimap(false);
 }
 function drawOverlay(kind){
@@ -1367,28 +1367,28 @@ function drawOverlay(kind){
   const w=640,h=kind==='help'?560:330,x=VW/2-w/2,y=VH/2-h/2;
   panel(x,y,w,h,24);
   if(kind==='pause'){
-    text('暂 停',VW/2,y+74,52,'#fdf3d8','center',true);
+    text('Paused',VW/2,y+74,52,'#fdf3d8','center',true);
     text('PAUSED — the page holds its breath',VW/2,y+122,17,'#f2c14e','center');
-    text('P / Esc 继续 · H 帮助 · M 舆图',VW/2,y+196,19,'#f3e9cf','center');
-    text(`金字 ${G.charsGot}/${chars.length} · 主线 ${Math.min(G.quest+1,5)}/5`,VW/2,y+242,17,'#bfe8d2','center');
+    text('P / Esc resume · H help · M map',VW/2,y+196,19,'#f3e9cf','center');
+    text(`Characters ${G.charsGot}/${chars.length} · Quest ${Math.min(G.quest+1,5)}/5`,VW/2,y+242,17,'#bfe8d2','center');
     return;}
-  text('如 何 游 玩',VW/2,y+56,42,'#fdf3d8','center',true);
+  text('How to Play',VW/2,y+56,42,'#fdf3d8','center',true);
   text('HOW TO PLAY',VW/2,y+94,16,'#f2c14e','center',true);
   const rows=[
-    ['W A S D / 方向键','移动 Move (or click to walk there)'],
-    ['Shift','疾行 Sprint (uses 气 stamina)'],
-    ['E','交谈 / 乘墨舟 / 御纸鹤 Talk · Board · Ride'],
-    ['鼠标点击','寻路前往 · 点舆图设标记 Click to move / waypoint'],
-    ['滚轮','缩放 Zoom'],
-    ['M','舆图与金色路线 Map & route'],
-    ['P / Esc','暂停 Pause'],
-    ['N','声音开/关 Sound on/off'],
+    ['W A S D / Arrow keys','Move (or click to walk there)'],
+    ['Shift','Sprint (uses stamina)'],
+    ['E','Talk · Board the boat · Ride the crane'],
+    ['Mouse click','Click to move / set waypoint on map'],
+    ['Mouse wheel','Zoom'],
+    ['M','Map & golden route'],
+    ['P / Esc','Pause'],
+    ['N','Sound on/off'],
   ];
   rows.forEach(([k,v],i)=>{const ry=y+140+i*44;
     ctx.fillStyle='rgba(247,234,208,0.12)';rr(x+44,ry-17,168,34,9);ctx.fill();
     text(k,x+128,ry+1,15.5,'#ffe9b0','center',true);
     text(v,x+232,ry+1,16.5,'#f3e9cf','left');});
-  text('寻回金字，沿金色路线完成五章主线，让残诗重圆。',VW/2,y+h-34,16.5,'#bfe8d2','center');
+  text('Gather the golden characters and follow the gold route through five chapters to restore the poem.',VW/2,y+h-34,16.5,'#bfe8d2','center');
 }
 function drawWin(){
   ctx.fillStyle='rgba(10,18,30,0.55)';ctx.fillRect(0,0,VW,VH);
@@ -1396,17 +1396,19 @@ function drawWin(){
   panel(x,y,w,h,26);
   ctx.fillStyle='rgba(176,48,36,0.95)';ctx.fillRect(VW/2+238,y+36,58,58);
   text('全',VW/2+267,y+66,38,'#f7ead0','center',true);
-  text('残 诗 已 全',VW/2,y+76,58,'#fdf3d8','center',true);
+  text('The Poem Is Whole',VW/2,y+76,58,'#fdf3d8','center',true);
   text('THE POEM IS WHOLE AGAIN',VW/2,y+122,17,'#f2c14e','center',true);
   const poem=['山水有清音，风月入残篇。','灯桥归梦处，一字一重天。'];
-  poem.forEach((line,i)=>text(line,VW/2,y+188+i*52,34,'#ffe9b0','center',true));
+  poem.forEach((line,i)=>text(line,VW/2,y+178+i*46,32,'#ffe9b0','center',true));
+  text('Clear notes rise from mountain and stream; wind and moon enter the torn page.',VW/2,y+268,15,'#f3e9cf','center');
+  text('Where lantern, bridge, and dream return, every character opens a new heaven.',VW/2,y+292,15,'#f3e9cf','center');
   const mins=Math.floor(G.playSeconds/60),secs=Math.floor(G.playSeconds%60);
-  text(`金字 Characters ${G.charsGot}/${chars.length} · 用时 Time ${mins}:${String(secs).padStart(2,'0')}`,
-    VW/2,y+322,19,'#f3e9cf','center');
-  text('世界在金光里醒来——谢谢你，笔灵。',VW/2,y+360,17,'#bfe8d2','center');
+  text(`Characters ${G.charsGot}/${chars.length} · Time ${mins}:${String(secs).padStart(2,'0')}`,
+    VW/2,y+332,19,'#f3e9cf','center');
+  text('The world wakes in golden light — thank you, Brush Spirit.',VW/2,y+366,17,'#bfe8d2','center');
   const b=againBtn(),hover=inRect(mouse.x,mouse.y,b);
   ctx.fillStyle=hover?'#ffd97a':'#f2c14e';rr(b.x,b.y,b.w,b.h,28);ctx.fill();
-  text('再 读 一 遍  Play Again',VW/2,b.y+b.h/2+1,20,'#3a2a12','center',true);
+  text('Play Again',VW/2,b.y+b.h/2+1,20,'#3a2a12','center',true);
 }
 
 /* ---------- screenshot staging (?shot=1..4) ---------- */
@@ -1424,9 +1426,9 @@ function stageShot(n){
     G.time=10.4;G.quest=1;G.questChars=1;G.charsGot=1;chars[0].got=true;
     p.x=1330;p.y=2085;p.face=1;p.angle=-0.5;
     keeper.x=1425;keeper.y=1990;keeper.face=-1;
-    G.dialogue={who:'守页人 Keeper Wen',until:1e9,
-      text:'「去吧，笔灵——金字散在村外，沿金色路线寻回三字，再叩响字门。」'};
-    toast('主线更新 · 寻回散字 Gather 3 lost characters (1/3)',1e9);
+    G.dialogue={who:'Keeper Wen',until:1e9,
+      text:'"Go, Brush Spirit — the golden characters lie scattered beyond the village. Follow the gold route, gather three, then knock on the Character Gate."'};
+    toast('Quest updated: Gather 3 lost characters (1/3)',1e9);
     G.cam.x=1405;G.cam.y=2010;G.cam.zoom=1.0;
   }else if(n===3){ // ink-boat crossing the lake under the character bridge
     G.time=15.9;G.quest=3;G.charsGot=7;
@@ -1435,7 +1437,7 @@ function stageShot(n){
     G.boat.x=2720;G.boat.y=1690;G.boat.angle=0;
     G.crane.x=2440;G.crane.y=1520;G.crane.angle=0.2;
     for(let i=0;i<26;i++)G.trail.push({x:2720-i*22,y:1706+Math.sin(i)*5,life:1-i*0.03,boat:true});
-    toast('乘墨舟 · Sailing the ink lake — E near shore to step off',1e9);
+    toast('Sailing the ink lake — E near shore to step off',1e9);
     G.cam.x=2750;G.cam.y=1630;G.cam.zoom=0.92;
   }else if(n===4){ // night at the Book Pagoda, aurora + glowing characters
     G.time=21.15;G.quest=4;G.charsGot=11;
